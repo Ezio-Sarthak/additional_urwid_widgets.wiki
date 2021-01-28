@@ -22,20 +22,16 @@ Python library [`urwid`](http://urwid.org/index.html) does not include a time pi
 3. [Examples](#examples)
    1. [Template](#template)
    2. [Minimal](#minimal)
-   3. [Not Today](#not-today)
-   4. [Only Future](#only-future)
-   5. [No modifier key](#no-modifier-key)
-   6. [Modifier key: 'shift'](#modifier-key-shift)
-   7. [Numerical months](#numerical-months)
-   8. [Two digit day](#two-digit-day)
-   9. [Different picker arrangement](#different-picker-arrangement)
-   10. [ISO-8601](#iso-8601)
-   11. [Stylish](#stylish)
-   12. [Compact](#compact)
-   13. [Other ratio](#other-ratio)
-   14. [ISO-8601 + Styled + Compact](#iso-8601--styled--compact)
-   15. [Labeled Pickers](#labeled-pickers)
-   16. [Rest of 2018](#rest-of-2018)
+   3. [Only Future](#only-future)
+   4. [No modifier key](#no-modifier-key)
+   5. [Modifier key: 'shift'](#modifier-key-shift)
+   6. [Different picker arrangement](#different-picker-arrangement)
+   7. [ISO-8601](#iso-8601)
+   8. [Stylish](#stylish)
+   9. [Compact](#compact)
+   10. [Other ratio](#other-ratio)
+   11. [ISO-8601 + Styled + Compact](#iso-8601--styled--compact)
+   12. [Labeled Pickers](#labeled-pickers)
 4. [Design Decisions](#design-decisions)
 
 
@@ -274,14 +270,6 @@ To quit the test program, press **ctrl + c**.
     tp = TimePicker(highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 ![Demonstration of example 'Minimal'](https://i.imgur.com/ngppRFF.png)
 
-## Not Today
-    not_today = datetime.datetime.time(2018, 2, 20, 1, 2, 3)
-
-    tp = TimePicker(initial_time=not_today,
-                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
-
-![Demonstration of example 'Not today'](https://i.imgur.com/ypx4mYX.png)
-
 ## Only Future
     
     tp = TimePicker(time_range=TimePicker.RANGE.ONLY_FUTURE,      # Limits the time pool to future times
@@ -324,8 +312,8 @@ To quit the test program, press **ctrl + c**.
 
 ## Compact
 
-    tp = TimePicker(columns=((4, TimePicker.PICKER.SECOND), (4, TimePicker.PICKER.MINUTE),
-                             (4, TimePicker.PICKER.HOUR)),
+    tp = TimePicker(columns=((4, TimePicker.PICKER.HOUR), (4, TimePicker.PICKER.MINUTE),
+                             (4, TimePicker.PICKER.SECOND)),
                     min_width_each_picker=4,
                     space_between=1,
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
@@ -334,9 +322,9 @@ To quit the test program, press **ctrl + c**.
 
 ## Other ratio
 
-    tp = TimePicker(columns=(("weight", 1, TimePicker.PICKER.SECOND),
+    tp = TimePicker(columns=(("weight", 1, TimePicker.PICKER.HOUR),
                              ("weight", 2, TimePicker.PICKER.MINUTE),
-                             ("weight", 2, TimePicker.PICKER.HOUR)),
+                             ("weight", 2, TimePicker.PICKER.SECOND)),
                     min_width_each_picker=4,
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
 
@@ -368,9 +356,9 @@ To quit the test program, press **ctrl + c**.
     hour_label = urwid.Filler(urwid.Text("hour:", "right"))
     boxed_hour_label = urwid.BoxAdapter(hour_label, 3)
 
-    columns = (boxed_second_label, TimePicker.PICKER.SECOND,
+    columns = (boxed_hour_label, TimePicker.PICKER.HOUR,
                boxed_minute_label, TimePicker.PICKER.MINUTE,
-               boxed_hour_label, TimePicker.PICKER.HOUR)
+               boxed_second_label, TimePicker.PICKER.SECOND)
 
     tp = TimePicker(columns=columns,
                     highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
