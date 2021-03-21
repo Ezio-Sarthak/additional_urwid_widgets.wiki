@@ -1,4 +1,4 @@
-Python library [`urwid`](http://urwid.org/index.html) does not include a time picker (state of 2021). Therefore I wrote a (rudimentary) one.
+Python library [`urwid`](http://urwid.org/index.html) does not include a time picker (state of 2021). Therefore I wrote (rudimentary) one.
 
 ![Demonstration of TimePicker]()
 
@@ -26,11 +26,10 @@ Python library [`urwid`](http://urwid.org/index.html) does not include a time pi
    4. [No modifier key](#no-modifier-key)
    5. [Modifier key: 'shift'](#modifier-key-shift)
    6. [Different picker arrangement](#different-picker-arrangement)
-   7. [ISO-8601](#iso-8601)
    8. [Stylish](#stylish)
    9. [Compact](#compact)
    10. [Other ratio](#other-ratio)
-   11. [ISO-8601 + Styled + Compact](#iso-8601--styled--compact)
+   11. [Styled + Compact](#styled--compact)
    12. [Labeled Pickers](#labeled-pickers)
 4. [Design Decisions](#design-decisions)
 
@@ -293,13 +292,6 @@ To quit the test program, press **ctrl + c**.
 
 ![Demonstration of example 'Different picker arrangement'](https://i.imgur.com/vjFWfAF.png)
 
-## ISO-8601
-
-    tp = TimePicker(columns=(TimePicker.PICKER.HOUR, TimePicker.PICKER.MINUTE, TimePicker.PICKER.SECOND),
-                    highlight_prop=("reveal_focus", None))        # By default, the focused picker is not highlighted!
-
-![Demonstration of example 'ISO-8601'](https://i.imgur.com/xdRZFIL.png)
-
 ## Stylish
 
     tp = TimePicker(topBar_endCovered_prop=("ᐃ", "tp_barActive_focus", "tp_barActive_offFocus"),
@@ -330,7 +322,7 @@ To quit the test program, press **ctrl + c**.
 
 ![Demonstration of example 'Other ratio'](https://i.imgur.com/geZj6UL.png)
 
-## ISO-8601 + Styled + Compact
+## Styled + Compact
 
     tp = TimePicker(columns=((4, TimePicker.PICKER.HOUR),
                              (4, TimePicker.PICKER.MINUTE),
